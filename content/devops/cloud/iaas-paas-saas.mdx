@@ -1,0 +1,67 @@
+---
+title: IaaS, PaaS, and SaaS
+niche: devops
+domain: cloud
+order: 2
+level: beginner
+summary: Three levels of cloud services depending on how much of the underlying system you want to manage.
+prerequisites:
+  - devops/cloud/cloud-basics
+related:
+  - devops/cloud/virtual-machines
+crossLinks:
+  - id: ai-ml/mlops/model-serving
+    note: Teams can serve models on raw cloud servers (IaaS) or managed inference endpoints (PaaS).
+---
+
+## What it is
+
+**IaaS**, **PaaS**, and **SaaS** describe how much of the technology stack you manage yourself versus how much the cloud provider handles for you:
+
+- **IaaS (Infrastructure as a Service):** You rent raw virtual servers and storage, and set up the operating system and apps yourself (e.g., AWS EC2).
+- **PaaS (Platform as a Service):** You bring only your code, and the platform handles servers and updates (e.g., Vercel, Heroku).
+- **SaaS (Software as a Service):** Ready-to-use software in your browser with zero setup (e.g., Gmail, Slack).
+
+## Why it exists
+
+Not every team wants to spend time patching Linux servers or configuring firewalls. At the same time, some teams need full low-level control over networking or hardware.
+
+These three tiers let you trade control for convenience depending on your project.
+
+## Big picture
+
+Think of the three models like getting pizza: making dough at home (own hardware), buying a bake-at-home kit (**IaaS**), ordering delivery (**PaaS**), or eating at a restaurant (**SaaS**).
+
+```mermaid
+flowchart LR
+  A[IaaS: Manage OS + App] --> B[PaaS: Manage only App]
+  B --> C[SaaS: Just use the App]
+```
+
+## Example
+
+Imagine you built a Next.js web app like Dash:
+
+- On **IaaS**, you rent a [Virtual Machine](/devops/cloud/virtual-machines), install Node.js, configure HTTPS certificates, and keep the OS patched.
+- On **PaaS** (like Vercel), you push your [Git](/devops/fundamentals/git) repo and the platform builds, hosts, and scales it automatically:
+
+```bash
+git push origin main
+# PaaS builds and serves your app at https://your-app.vercel.app
+```
+
+## Quick check
+
+<details>
+<summary>Which model gives you the most control over the operating system and server setup?</summary>
+
+**IaaS** (Infrastructure as a Service), because you rent raw virtual servers and configure the operating system and runtime yourself.
+
+</details>
+
+<details>
+<summary>If you just want to push code and not manage servers at all, which tier fits best?</summary>
+
+**PaaS** (Platform as a Service), because the provider handles operating system patches, scaling, and web server setup for you.
+
+</details>

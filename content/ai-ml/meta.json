@@ -1,0 +1,34 @@
+{
+  "title": "AI / ML",
+  "description": "Learn how computers find patterns in data, make predictions, and keep working reliably in the real world.",
+  "domains": [
+    {
+      "slug": "foundations",
+      "title": "Foundations",
+      "description": "What machine learning actually means and the core ways models learn.",
+      "order": 1,
+      "icon": "sparkles"
+    },
+    {
+      "slug": "data",
+      "title": "Data",
+      "description": "Gathering, cleaning, and splitting examples before a model ever sees them.",
+      "order": 2,
+      "icon": "database"
+    },
+    {
+      "slug": "models",
+      "title": "Models",
+      "description": "Common model families and how to keep them from memorizing instead of learning.",
+      "order": 3,
+      "icon": "brain"
+    },
+    {
+      "slug": "mlops",
+      "title": "MLOps",
+      "description": "Putting trained models into production and keeping them accurate over time.",
+      "order": 4,
+      "icon": "rocket"
+    }
+  ]
+}

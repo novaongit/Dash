@@ -1,0 +1,88 @@
+---
+title: Docker
+niche: devops
+domain: containers
+order: 2
+level: beginner
+summary: Package an application and all of its dependencies into one portable container that runs anywhere.
+prerequisites:
+  - devops/containers/containers
+  - devops/cloud/virtual-machines
+related:
+  - devops/containers/kubernetes-basics
+  - devops/automation/cd
+crossLinks:
+  - id: ai-ml/mlops/model-serving
+    note: ML engineers wrap trained models inside Docker containers so Python versions and libraries match in production.
+  - id: ai-ml/mlops/ml-pipelines
+    note: Each step in an ML pipeline often runs inside its own Docker container for reproducibility.
+---
+
+## What it is
+
+**Docker** is a tool that packages your app—together with the exact language version, libraries, and settings it needs—into a single neat box called a **container**.
+
+Once packaged, that box runs the exact same way on your laptop, a teammate's computer, and a cloud server.
+
+## Why it exists
+
+Every software beginner eventually hears the phrase: *"Well, it works on my machine!"* An app might run fine on your laptop, then crash on a server because the server has an older version of Python, Node.js, or a missing system library.
+
+Before [containers](/devops/containers/containers) and Docker, teams solved this by booting whole [virtual machines](/devops/cloud/virtual-machines) or writing long setup checklists. Docker makes environments repeatable with one small text file instead of manual server setup.
+
+## Big picture
+
+Docker sits between writing code and running it in production. You write a blueprint (`Dockerfile`), build a reusable **image**, and run one or more **containers** from that image—either on a single server or managed at scale by [Kubernetes](/devops/containers/kubernetes-basics).
+
+```mermaid
+flowchart LR
+  A[App code + Dockerfile] --> B[docker build]
+  B --> C[Portable Docker Image]
+  C --> D[Running Container on Laptop]
+  C --> E[Running Container in Cloud]
+```
+
+## Example
+
+Imagine a tiny Python web API. Instead of asking every server admin to install Python 3.12 and `flask` by hand, you write a `Dockerfile`:
+
+```dockerfile
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+CMD ["python", "app.py"]
+```
+
+Then you build and run it with two commands:
+
+```bash
+docker build -t my-api:v1 .
+docker run -p 8080:8080 my-api:v1
+```
+
+Anyone with Docker can run `my-api:v1` in seconds without installing Python themselves.
+
+## Quick check
+
+<details>
+<summary>What is the difference between a Docker image and a Docker container?</summary>
+
+An **image** is the read-only blueprint (like a recipe or frozen snapshot). A **container** is a live running instance created from that image—just like you can bake several cakes from one recipe.
+
+</details>
+
+<details>
+<summary>Why is Docker lighter than a virtual machine?</summary>
+
+A virtual machine includes a full copy of an operating system on top of simulated hardware. A Docker container shares the host computer's operating system kernel, so it starts in seconds and uses far less memory.
+
+</details>
+
+<details>
+<summary>How does Docker help AI/ML teams?</summary>
+
+Machine learning code depends heavily on exact versions of CUDA, PyTorch, or scikit-learn. Packaging a model in Docker ensures the model serving API behaves identically in testing and production.
+
+</details>

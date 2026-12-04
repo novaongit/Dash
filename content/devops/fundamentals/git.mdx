@@ -1,0 +1,78 @@
+---
+title: Version Control & Git
+niche: devops
+domain: fundamentals
+order: 3
+level: beginner
+summary: Track every change to your code over time so teams can collaborate and undo mistakes safely.
+prerequisites:
+  - devops/fundamentals/sdlc
+  - devops/fundamentals/devops-culture
+related:
+  - devops/automation/ci
+  - devops/automation/cd
+crossLinks:
+  - id: ai-ml/data/data-collection
+    note: Git tracks code changes well, while ML teams pair it with data versioning for large datasets.
+  - id: ai-ml/mlops/ml-pipelines
+    note: Pushing a Git commit often kicks off an automated ML pipeline run.
+---
+
+## What it is
+
+Version control is a system that records snapshots of your files every time you save a meaningful change. **Git** is the most popular version control tool in software engineering.
+
+Think of it like an unlimited, labeled "Undo" history for an entire project folder—complete with who changed each line and why.
+
+## Why it exists
+
+Without version control, teams end up with folders full of files named `app-final.zip`, `app-final-v2.zip`, and `app-alex-edits.zip`. If two people edit the same file at once, one person's work gets overwritten by accident.
+
+Git solves this by letting everyone work on separate copies called **branches**, then safely combining their changes back together. If a new update breaks something, you can jump back to a working snapshot in seconds.
+
+## Big picture
+
+In DevOps, Git sits right at the start of the [software development lifecycle](/devops/fundamentals/sdlc). Every automated build, test, and deployment begins when someone saves code to a shared Git repository.
+
+```mermaid
+flowchart LR
+  A[Edit code locally] --> B[Stage and commit snapshot]
+  B --> C[Push to shared Git repo]
+  C --> D[Trigger CI checks]
+```
+
+## Example
+
+Suppose you fix a typo on your company's homepage. You check what changed, record a snapshot with a short message, and upload it so your teammates and your [Continuous Integration](/devops/automation/ci) server can see it:
+
+```bash
+git status
+git add index.html
+git commit -m "Fix typo in welcome banner"
+git push origin main
+```
+
+Now anyone on the team can inspect that exact edit, and if something goes wrong later, revert just that commit.
+
+## Quick check
+
+<details>
+<summary>What is the difference between a commit and a push in Git?</summary>
+
+A **commit** saves a snapshot on your own computer. A **push** uploads your saved commits to a shared remote server (like GitHub or GitLab) so teammates and automation tools can access them.
+
+</details>
+
+<details>
+<summary>Why do developers create branches instead of editing the main code directly?</summary>
+
+A branch gives you a safe, isolated space to build a feature or fix a bug without breaking the shared working version. Once your changes are tested, you merge the branch back in.
+
+</details>
+
+<details>
+<summary>How does Git connect to the rest of DevOps?</summary>
+
+Saving code to Git is usually the trigger event for automation. Pushing a commit starts automated tests in CI and can eventually ship the update to users.
+
+</details>

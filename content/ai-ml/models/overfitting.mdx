@@ -1,0 +1,83 @@
+---
+title: Overfitting
+niche: ai-ml
+domain: models
+order: 4
+level: beginner
+summary: When a model memorizes its training examples so closely that it fails on new real-world data.
+prerequisites:
+  - ai-ml/data/train-test-split
+  - ai-ml/models/linear-regression
+related:
+  - ai-ml/models/classification
+  - ai-ml/models/neural-networks-basics
+crossLinks:
+  - id: devops/monitoring/metrics
+    note: Just as test scores can look misleadingly good before production, DevOps metrics check how systems behave under real traffic.
+  - id: ai-ml/mlops/model-monitoring-and-drift
+    note: Overfit models break quickly once live user inputs differ slightly from the training set.
+---
+
+## What it is
+
+**Overfitting** happens when a machine learning model memorizes the quirks and random noise in its training data instead of learning the true underlying pattern.
+
+An overfit model scores nearly 100% on the examples it practiced on, yet makes embarrassing mistakes on brand-new inputs.
+
+## Why it exists
+
+Think of a student preparing for a math exam by memorizing the exact answers to 20 practice problems without learning the formulas. On the practice sheet, they get an A+. On the real exam with slightly different numbers, they fail.
+
+Complex models (like deep [neural networks](/ai-ml/models/neural-networks-basics)) have plenty of flexibility to curve around every single training dot—including typos, measurement glitches, and coincidences. Checking performance with a [train / test split](/ai-ml/data/train-test-split) is how we catch overfitting early.
+
+## Big picture
+
+Inside the modeling stage of AI/ML, your goal is finding the sweet spot between **underfitting** (too simple to capture the pattern) and **overfitting** (memorizing noise).
+
+```mermaid
+flowchart TD
+  A[Compare Train vs Test Error] --> B{High Train Error?}
+  B -->|Yes| C[Underfitting: Model too simple]
+  B -->|No| D{High Test Error?}
+  D -->|Yes| E[Overfitting: Memorized noise]
+  D -->|No| F[Good fit: Generalizes well]
+```
+
+## Example
+
+Imagine predicting house prices from square footage. A small training dataset has 10 houses, and one luxury cabin happens to have an unusual price.
+
+- A **good model** draws a smooth upward trend line across the points.
+- An **overfit model** draws a wildly squiggly curve that passes through all 10 points—predicting absurd prices for any house in between.
+
+In Python with `scikit-learn`, comparing training accuracy against test accuracy reveals overfitting immediately:
+
+```python
+train_score = model.score(X_train, y_train)  # e.g. 0.99 (99% on practice data)
+test_score = model.score(X_test, y_test)     # e.g. 0.61 (61% on unseen data)
+```
+
+A huge gap between `train_score` and `test_score` is a classic warning sign of overfitting. Common fixes include gathering more data, simplifying the model, or stopping training earlier.
+
+## Quick check
+
+<details>
+<summary>How can you spot overfitting during model evaluation?</summary>
+
+Compare how the model performs on the **training set** versus the **test set**. If training accuracy is very high while test accuracy is much lower, the model is overfitting.
+
+</details>
+
+<details>
+<summary>What is the opposite of overfitting?</summary>
+
+**Underfitting**—when a model is too simple to learn even the basic pattern in the training data, so both training and test scores are poor.
+
+</details>
+
+<details>
+<summary>Name one simple way to reduce overfitting.</summary>
+
+You can collect more diverse training examples, use a simpler model with fewer parameters, or clean noisy outliers from the training dataset.
+
+</details>

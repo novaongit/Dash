@@ -1,0 +1,68 @@
+---
+title: Infrastructure as Code
+niche: devops
+domain: automation
+order: 3
+level: intermediate
+summary: Define servers, networks, and cloud resources in versioned text files instead of clicking dashboards.
+prerequisites:
+  - devops/cloud/cloud-basics
+  - devops/fundamentals/git
+related:
+  - devops/automation/ci
+  - devops/automation/cd
+crossLinks:
+  - id: ai-ml/mlops/ml-pipelines
+    note: Infrastructure as Code lets teams spin up repeatable GPU training and serving environments on demand.
+---
+
+## What it is
+
+**Infrastructure as Code (IaC)** means writing simple configuration files to create and manage [cloud](/devops/cloud/cloud-basics) servers, databases, and networks—instead of clicking buttons inside a web dashboard.
+
+Think of it like writing down an exact recipe instead of cooking from memory: you can share it, review it in [Git](/devops/fundamentals/git), and recreate the exact same setup every time.
+
+## Why it exists
+
+Clicking through cloud dashboards works once, until you need a second identical staging environment—or someone accidentally deletes a firewall rule and nobody remembers which checkbox was ticked three months ago.
+
+With IaC tools (like Terraform or OpenTofu), your entire cloud setup lives in plain text files you can version, peer-review, and rebuild in minutes.
+
+## Big picture
+
+IaC brings the same [Git](/devops/fundamentals/git) and [CI/CD](/devops/automation/ci) safety habits used for application code directly to servers and cloud infrastructure.
+
+```mermaid
+flowchart LR
+  A[Write infra file] --> B[Save in Git & review]
+  B --> C[Run IaC tool plan]
+  C --> D[Create identical Cloud setup]
+```
+
+## Example
+
+Here is a tiny Terraform snippet creating a private storage bucket in the cloud:
+
+```hcl
+resource "aws_s3_bucket" "app_uploads" {
+  bucket = "dash-demo-uploads-2026"
+}
+```
+
+Running `terraform apply` creates the bucket; running `terraform destroy` cleans it up cleanly with zero leftover resources.
+
+## Quick check
+
+<details>
+<summary>Why is storing infrastructure in Git files safer than clicking through a cloud console?</summary>
+
+Files in Git record who changed what and why, let teammates review changes before they go live, and make it easy to build identical test and production environments.
+
+</details>
+
+<details>
+<summary>What happens if you accidentally delete a test environment defined with IaC?</summary>
+
+Because the entire setup is saved in text files, you can run the IaC tool again and recreate the exact same servers, storage, and settings automatically.
+
+</details>

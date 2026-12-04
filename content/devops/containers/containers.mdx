@@ -1,0 +1,67 @@
+---
+title: Containers
+niche: devops
+domain: containers
+order: 1
+level: beginner
+summary: Lightweight, isolated packages that bundle an app with its libraries while sharing the host OS.
+prerequisites:
+  - devops/cloud/virtual-machines
+related:
+  - devops/containers/docker
+  - devops/containers/kubernetes-basics
+crossLinks:
+  - id: ai-ml/mlops/model-serving
+    note: Containers keep a trained model's runtime dependencies isolated and predictable in production.
+---
+
+## What it is
+
+A **container** is a lightweight, isolated box that holds everything a single app needs to run—its code, language runtime, and libraries—without carrying a full extra operating system inside it.
+
+If a [Virtual Machine](/devops/cloud/virtual-machines) is a whole separate house with its own plumbing and electricity, a container is a standardized shipping container stacked neatly on one shared ship.
+
+## Why it exists
+
+Virtual machines take gigabytes of disk space and often tens of seconds to boot because every VM loads its own complete operating system.
+
+Containers share the host computer's operating system kernel while keeping each app's files and processes strictly separated. As a result, containers start in under a second and let one server run far more apps.
+
+## Big picture
+
+Understanding containers unlocks [Docker](/devops/containers/docker) (the most popular tool to build and run them) and [Kubernetes](/devops/containers/kubernetes-basics) (which coordinates many containers at scale).
+
+```mermaid
+flowchart TD
+  A[Host Computer + OS Kernel] --> B[Container Engine]
+  B --> C[Container A: Web App + Node 22]
+  B --> D[Container B: API + Python 3.12]
+  B --> E[Container C: Redis Cache]
+```
+
+## Example
+
+Imagine one server needs to run two apps: App A needs Python 3.9, and App B needs Python 3.12.
+
+If you install both directly on the server, libraries clash. Putting each app inside its own container lets them run side by side cleanly on the exact same machine:
+
+```text
+Container A -> Python 3.9 + Flask 2.0
+Container B -> Python 3.12 + FastAPI 0.115
+```
+
+## Quick check
+
+<details>
+<summary>How is a container different from a Virtual Machine?</summary>
+
+A Virtual Machine includes a full guest operating system for every app, while a container shares the host machine's operating system kernel—making containers much smaller and faster to start.
+
+</details>
+
+<details>
+<summary>Can two containers on the same machine use different versions of Python or Node.js?</summary>
+
+Yes. Each container bundles its own isolated libraries and runtime files, so they never conflict with one another.
+
+</details>

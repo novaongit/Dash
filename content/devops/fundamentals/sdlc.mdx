@@ -1,0 +1,66 @@
+---
+title: Software Development Lifecycle (SDLC)
+niche: devops
+domain: fundamentals
+order: 1
+level: beginner
+summary: The step-by-step path software follows from initial idea to running and maintaining it for users.
+prerequisites: []
+related:
+  - devops/fundamentals/devops-culture
+  - devops/fundamentals/git
+crossLinks:
+  - id: ai-ml/mlops/ml-pipelines
+    note: ML pipelines adapt the software lifecycle to include data preparation, training, and model evaluation.
+---
+
+## What it is
+
+The **Software Development Lifecycle (SDLC)** is the repeatable set of stages teams follow to plan, build, test, launch, and care for a piece of software.
+
+Think of it like building a house: you draw blueprints before pouring concrete, inspect wiring before moving in, and fix leaks after people live there.
+
+## Why it exists
+
+Without a shared lifecycle, teams jump straight into coding without agreeing on what to build, skip testing to meet a deadline, and scramble when users hit bugs.
+
+Giving every feature a clear path—from idea to live maintenance—keeps quality high and surprises low.
+
+## Big picture
+
+In DevOps, the SDLC is not a one-way straight line; it is a **continuous loop**. Feedback from real users in production feeds directly into the next round of planning.
+
+```mermaid
+flowchart LR
+  A[Plan] --> B[Code]
+  B --> C[Test]
+  C --> D[Deploy]
+  D --> E[Monitor]
+  E --> A
+```
+
+## Example
+
+Suppose a small coffee-ordering app wants to add Apple Pay checkout:
+
+1. **Plan:** Product and engineers agree on what the checkout button should do.
+2. **Code:** Developers write the payment integration and save it with [Git](/devops/fundamentals/git).
+3. **Test:** Automated checks verify that failed cards and successful orders behave properly.
+4. **Deploy:** The update goes live to customers.
+5. **Monitor:** The team watches error logs to confirm real checkouts succeed.
+
+## Quick check
+
+<details>
+<summary>Why is the modern SDLC drawn as a loop instead of a straight line?</summary>
+
+Software is rarely "finished" on launch day. Watching how real users interact with an app reveals bugs and new ideas that feed right back into the next planning cycle.
+
+</details>
+
+<details>
+<summary>What happens if a team skips the testing and monitoring stages?</summary>
+
+Bugs reach real customers unnoticed, and teams only find out something is broken when angry support tickets arrive.
+
+</details>

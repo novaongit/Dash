@@ -1,0 +1,77 @@
+---
+title: Model Serving
+niche: ai-ml
+domain: mlops
+order: 1
+level: intermediate
+summary: Hosting a trained model behind an API so apps and users can request real-time predictions.
+prerequisites:
+  - ai-ml/models/overfitting
+related:
+  - ai-ml/mlops/model-monitoring-and-drift
+  - ai-ml/mlops/ml-pipelines
+crossLinks:
+  - id: devops/containers/docker
+    note: Model serving APIs are commonly packaged in Docker containers so dependencies stay identical everywhere.
+  - id: devops/containers/kubernetes-basics
+    note: Kubernetes scales model-serving containers automatically when prediction traffic spikes.
+---
+
+## What it is
+
+**Model serving** means taking a finished, trained ML model file and running it inside a live web service (usually an HTTP API) so websites, mobile apps, or other services can send inputs and get predictions back in milliseconds.
+
+Think of training a chef vs. opening a kitchen window: training happens beforehand, while serving is answering live customer orders quickly and reliably.
+
+## Why it exists
+
+A trained model sitting inside a data scientist's laptop notebook helps nobody. Real users do not open Python notebooks—they tap buttons in an app.
+
+Model serving turns an experimental model file into a dependable, fast, always-on service that handles real traffic—often packaged with [Docker](/devops/containers/docker) and scaled with [Kubernetes](/devops/containers/kubernetes-basics).
+
+## Big picture
+
+Model serving is the entry point to **MLOps**—bridging trained models with live production apps and feeding into [Model Monitoring and Drift](/ai-ml/mlops/model-monitoring-and-drift).
+
+```mermaid
+flowchart LR
+  A[Mobile or Web App] -->|JSON input| B[Model Serving API in Docker]
+  B -->|Runs inference| C[Saved Model Weights]
+  C -->|Prediction| B
+  B -->|JSON response| A
+```
+
+## Example
+
+Here is a minimal FastAPI server loading a saved model once at startup and answering `/predict` requests:
+
+```python
+from fastapi import FastAPI
+import joblib
+
+app = FastAPI()
+model = joblib.load("spam_model.pkl")
+
+@app.post("/predict")
+def predict(text: str):
+    label = model.predict([text])[0]
+    return {"label": label}
+```
+
+Wrapping this small app in a Docker container ensures the exact same `scikit-learn` version runs on every cloud server.
+
+## Quick check
+
+<details>
+<summary>What is "inference" in model serving?</summary>
+
+**Inference** is using an already-trained model to make a prediction on new live data—as opposed to **training**, which is when the model learns from historical data.
+
+</details>
+
+<details>
+<summary>Why is Docker so popular for model serving?</summary>
+
+ML models depend on exact versions of Python and math libraries. [Docker](/devops/containers/docker) locks those dependencies inside one portable container so predictions don't break between laptop and production.
+
+</details>

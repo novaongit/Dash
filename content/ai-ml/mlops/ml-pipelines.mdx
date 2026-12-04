@@ -1,0 +1,74 @@
+---
+title: ML Pipelines
+niche: ai-ml
+domain: mlops
+order: 3
+level: intermediate
+summary: Automated workflows that fetch fresh data, retrain models, evaluate quality, and deploy updates.
+prerequisites:
+  - ai-ml/mlops/model-serving
+  - ai-ml/mlops/model-monitoring-and-drift
+related:
+  - ai-ml/data/data-cleaning
+crossLinks:
+  - id: devops/automation/ci
+    note: ML pipelines apply Continuous Integration principles to verify data schemas and model metrics automatically.
+  - id: devops/automation/cd
+    note: Once a newly trained model beats the baseline, the pipeline promotes it like a CD release.
+  - id: devops/automation/infrastructure-as-code
+    note: Teams define reproducible training compute and pipeline schedules using Infrastructure as Code.
+---
+
+## What it is
+
+An **ML pipeline** is an automated assembly line that links together every step of keeping a machine learning model up to date: fetching new data, cleaning it, training a fresh model, checking its test score, and promoting it to production if it improves.
+
+Think of a car factory conveyor belt instead of one mechanic assembling a car from scratch by hand every week.
+
+## Why it exists
+
+When [model monitoring](/ai-ml/mlops/model-monitoring-and-drift) detects drift—or new labeled data arrives every month—re-running manual scripts by hand is slow and error-prone. Someone might accidentally skip [data cleaning](/ai-ml/data/data-cleaning) or ship a model that actually got *worse*.
+
+An automated ML pipeline makes retraining repeatable, auditable, and safe—just like [CI](/devops/automation/ci) and [CD](/devops/automation/cd) do in DevOps.
+
+## Big picture
+
+ML pipelines tie together **every** domain in AI/ML—from [Data](/ai-ml/data/data-collection) and [Models](/ai-ml/models/overfitting) to [Model Serving](/ai-ml/mlops/model-serving)—using DevOps automation principles.
+
+```mermaid
+flowchart LR
+  A[Fresh Data] --> B[Clean & Validate]
+  B --> C[Train Candidate Model]
+  C --> D{Beats current model?}
+  D -->|Yes| E[Deploy to Model Serving]
+  D -->|No| F[Keep current model & notify]
+```
+
+## Example
+
+A weekly retraining pipeline defined in Python/YAML runs four automated stages:
+
+```text
+Step 1: validate_data()    -> Fail early if required columns are missing
+Step 2: train_model()      -> Train on latest 90 days of clean data
+Step 3: evaluate_model()   -> Check accuracy on locked test split
+Step 4: promote_if_better()-> Update serving API only if test accuracy > baseline
+```
+
+If Step 3 shows the new model is worse than yesterday's model, the pipeline stops automatically and keeps users on the proven version.
+
+## Quick check
+
+<details>
+<summary>How is an ML pipeline similar to DevOps CI/CD?</summary>
+
+Just like [CI](/devops/automation/ci) tests code changes and [CD](/devops/automation/cd) ships verified builds, an ML pipeline tests incoming data and candidate models before automatically promoting a better model to [Model Serving](/ai-ml/mlops/model-serving).
+
+</details>
+
+<details>
+<summary>Why should an ML pipeline compare the new model against the currently deployed model before deploying?</summary>
+
+Retraining on newer data does not guarantee better accuracy. An automated quality gate ensures you never accidentally replace a good live model with a weaker one.
+
+</details>

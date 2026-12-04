@@ -1,0 +1,78 @@
+---
+title: What is Machine Learning?
+niche: ai-ml
+domain: foundations
+order: 1
+level: beginner
+summary: Teach computers to spot patterns from examples instead of writing every rule by hand.
+prerequisites: []
+related:
+  - ai-ml/foundations/supervised-vs-unsupervised-learning
+  - ai-ml/foundations/features-and-labels
+crossLinks:
+  - id: devops/automation/ci
+    note: Traditional software verifies explicit rules in CI, while ML learns rules from data and checks accuracy on held-out examples.
+  - id: devops/cloud/cloud-basics
+    note: Training large ML models relies on renting cloud compute and GPUs on demand.
+---
+
+## What it is
+
+**Machine learning (ML)** is a way of programming computers where, instead of writing step-by-step rules yourself, you show the computer lots of examples and let it discover the pattern.
+
+The result of that learning process is a **model**—a small program that can make predictions on brand-new examples it has never seen before.
+
+## Why it exists
+
+Traditional programming works great when the rules are simple and fixed, like calculating sales tax. But try writing `if/else` rules to tell a photo of a golden retriever apart from a photo of a muffin, or to spot spam emails when spammers change wording every day.
+
+There are too many edge cases for humans to list manually. Machine learning exists so computers can learn messy, real-world patterns directly from data.
+
+## Big picture
+
+Machine learning flips traditional software upside down: instead of feeding in **rules + data** to get answers, you feed in **examples + answers** so the system produces the rules (the model).
+
+```mermaid
+flowchart LR
+  A[Collect & clean data] --> B[Train a model on examples]
+  B --> C[Test on unseen data]
+  C --> D[Serve predictions to users]
+  D --> E[Monitor accuracy over time]
+```
+
+## Example
+
+Suppose you want to filter spam emails. Instead of maintaining a giant list of banned words, you train a small Python classifier on labeled past emails:
+
+```python
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+
+emails = ["Win a free prize now!", "Meeting moved to 3pm", "Claim your cash reward"]
+labels = ["spam", "inbox", "spam"]
+
+vectorizer = CountVectorizer()
+X = vectorizer.fit_transform(emails)
+
+model = MultinomialNB().fit(X, labels)
+print(model.predict(vectorizer.transform(["Project update at 4pm"])))
+# -> ['inbox']
+```
+
+As you feed in thousands of real examples, the model learns subtle word combinations that separate spam from normal messages.
+
+## Quick check
+
+<details>
+<summary>How is machine learning different from traditional programming?</summary>
+
+In traditional programming, a human writes the rules and the computer applies them to data. In machine learning, the computer inspects examples (and often their answers) to figure out the rules on its own.
+
+</details>
+
+<details>
+<summary>What is a "model" in machine learning?</summary>
+
+A model is the mathematical pattern learned during training. Once trained, you give it new input data and it outputs a prediction, such as a category or a number.
+
+</details>

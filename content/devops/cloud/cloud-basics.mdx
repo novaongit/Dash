@@ -1,0 +1,68 @@
+---
+title: Cloud Basics
+niche: devops
+domain: cloud
+order: 1
+level: beginner
+summary: Renting servers, storage, and networking over the internet instead of buying your own hardware.
+prerequisites: []
+related:
+  - devops/cloud/iaas-paas-saas
+  - devops/cloud/virtual-machines
+crossLinks:
+  - id: ai-ml/foundations/what-is-ml
+    note: Cloud compute lets ML teams rent powerful GPUs for hours instead of buying expensive hardware upfront.
+---
+
+## What it is
+
+**The cloud** simply means someone else's massive data centers—full of computers, hard drives, and network cables—that you rent over the internet by the minute or hour.
+
+Think of it like using electricity from the power grid instead of buying and maintaining your own backyard generator.
+
+## Why it exists
+
+Before cloud computing, launching a website meant guessing how many users you might get, buying physical servers weeks in advance, wiring them in a closet or data center, and paying for them even when nobody visited at 3:00 AM.
+
+Cloud providers (like AWS, Google Cloud, and Microsoft Azure) let you spin up a server in seconds, scale up when traffic spikes, and shut it down when you no longer need it.
+
+## Big picture
+
+Almost everything in modern DevOps runs on cloud infrastructure—from [virtual machines](/devops/cloud/virtual-machines) to [containers](/devops/containers/containers) and automated deployments.
+
+```mermaid
+flowchart LR
+  A[Your App] --> B[Internet]
+  B --> C[Cloud Provider Data Center]
+  C --> D[Compute Servers]
+  C --> E[Storage & Databases]
+```
+
+## Example
+
+Suppose you launch a ticket site for a local concert. On Monday, only 50 people visit. On Friday at noon, 20,000 people try to buy tickets at once.
+
+In the cloud, you rent extra servers just for Friday afternoon and release them Friday night:
+
+```bash
+# Example: check how a cloud CLI creates a small server on demand
+gcloud compute instances create ticket-web-01 --machine-type=e2-micro
+```
+
+You only pay for the hours those extra computers were running.
+
+## Quick check
+
+<details>
+<summary>Where does "the cloud" physically live?</summary>
+
+In real physical buildings called data centers—giant warehouses packed with racks of servers, cooling systems, and fiber-optic cables operated by cloud providers.
+
+</details>
+
+<details>
+<summary>What is the biggest advantage of cloud computing for beginners and startups?</summary>
+
+You avoid huge upfront hardware costs and can start small, test ideas fast, and only pay for the computing power you actually use.
+
+</details>

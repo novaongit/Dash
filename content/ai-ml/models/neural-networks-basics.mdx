@@ -1,0 +1,71 @@
+---
+title: Neural Networks Basics
+niche: ai-ml
+domain: models
+order: 3
+level: intermediate
+summary: Layered networks of simple math units that learn complex patterns in images, text, and audio.
+prerequisites:
+  - ai-ml/models/linear-regression
+  - ai-ml/models/classification
+related:
+  - ai-ml/models/overfitting
+crossLinks:
+  - id: devops/cloud/cloud-basics
+    note: Training neural networks typically requires renting GPU instances in the cloud.
+---
+
+## What it is
+
+A **neural network** is a machine learning model built from layers of tiny, connected math units called **neurons**. Each unit takes numbers in, multiplies them by learned **weights**, and passes a signal forward to the next layer.
+
+Think of a relay team reading a handwritten digit: the first layer spots tiny edges, the middle layer spots loops and curves, and the final layer recognizes the number `"8"`.
+
+## Why it exists
+
+Simple models like [Linear Regression](/ai-ml/models/linear-regression) work great on tidy spreadsheets, but struggle with raw pixels, audio waves, or sentences where patterns depend on combinations of thousands of clues.
+
+Stacking multiple layers ("deep learning") lets the network discover helpful intermediate patterns automatically without humans hand-crafting every feature.
+
+## Big picture
+
+Neural networks power modern vision, speech, and large language models—and because they have so many tunable weights, watching out for [Overfitting](/ai-ml/models/overfitting) is essential.
+
+```mermaid
+flowchart LR
+  A[Input Layer: Pixels or Words] --> B[Hidden Layer 1: Edges]
+  B --> C[Hidden Layer 2: Shapes]
+  C --> D[Output Layer: Cat or Dog]
+```
+
+## Example
+
+In PyTorch, a tiny two-layer neural network looks like a stack of building blocks:
+
+```python
+import torch.nn as nn
+
+model = nn.Sequential(
+    nn.Linear(784, 128),  # Input pixels -> 128 hidden units
+    nn.ReLU(),            # Keep positive signals
+    nn.Linear(128, 10)    # 10 output scores (digits 0-9)
+)
+```
+
+During training, the network checks how wrong its guesses were and gently nudges the weights across all layers (**backpropagation**) so the next guess is closer.
+
+## Quick check
+
+<details>
+<summary>Why are neural networks called "deep" learning when they have many layers?</summary>
+
+"Deep" simply refers to stacking many hidden layers one after another, allowing early layers to learn simple patterns and deeper layers to combine them into rich concepts.
+
+</details>
+
+<details>
+<summary>Why do large neural networks often need cloud GPUs to train?</summary>
+
+Training involves millions of small matrix multiplications across massive datasets—work that GPUs can run in parallel far faster than standard CPUs.
+
+</details>

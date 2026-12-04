@@ -1,0 +1,81 @@
+---
+title: Continuous Integration (CI)
+niche: devops
+domain: automation
+order: 1
+level: beginner
+summary: Automatically build and test every code change as soon as it is shared with the team.
+prerequisites:
+  - devops/fundamentals/git
+  - devops/fundamentals/devops-culture
+related:
+  - devops/automation/cd
+  - devops/containers/docker
+crossLinks:
+  - id: ai-ml/mlops/ml-pipelines
+    note: ML pipelines extend CI ideas by testing data quality and model accuracy whenever code or data changes.
+  - id: ai-ml/foundations/what-is-ml
+    note: Traditional software uses explicit CI tests on fixed rules, while ML systems also validate model behavior on test data.
+---
+
+## What it is
+
+**Continuous Integration (CI)** is the practice of automatically building your project and running tests every time someone saves code to [Git](/devops/fundamentals/git).
+
+Instead of waiting weeks to combine everyone's work, changes are checked and merged small and often—usually many times a day.
+
+## Why it exists
+
+In older projects, developers worked separately for weeks and only tried combining their code right before a release. That created painful "integration hell," where dozens of conflicting changes broke the app all at once.
+
+CI catches broken code within minutes of a commit. When a test fails right away, the person who wrote the change still remembers what they edited and can fix it easily.
+
+## Big picture
+
+CI is the automated safety net right after version control and right before [Continuous Delivery & Deployment (CD)](/devops/automation/cd).
+
+```mermaid
+flowchart LR
+  A[Developer pushes commit] --> B[CI server spins up]
+  B --> C[Install & build app]
+  C --> D[Run automated tests]
+  D -->|Pass| E[Ready to merge & deploy]
+  D -->|Fail| F[Alert developer immediately]
+```
+
+## Example
+
+Here is a simple GitHub Actions CI workflow file (`.github/workflows/ci.yml`). Whenever someone pushes code or opens a pull request, GitHub automatically installs dependencies, checks formatting, and runs tests:
+
+```yaml
+name: CI Checks
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+```
+
+If any test fails, the pull request shows a red X so broken code does not slip into `main`.
+
+## Quick check
+
+<details>
+<summary>What problem does Continuous Integration prevent?</summary>
+
+It prevents "integration hell"—the pileup of bugs and merge conflicts that happens when developers wait too long to combine and test their changes together.
+
+</details>
+
+<details>
+<summary>Does CI push code live to real users?</summary>
+
+Not by itself. CI focuses on verifying that the code builds and passes tests. Actually delivering or deploying that verified code to servers is the job of **CD**.
+
+</details>

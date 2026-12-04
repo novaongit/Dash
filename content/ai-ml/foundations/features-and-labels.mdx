@@ -1,0 +1,70 @@
+---
+title: Features and Labels
+niche: ai-ml
+domain: foundations
+order: 3
+level: beginner
+summary: Separating the input clues a model inspects (features) from the target answer it predicts (label).
+prerequisites:
+  - ai-ml/foundations/what-is-ml
+related:
+  - ai-ml/foundations/supervised-vs-unsupervised-learning
+  - ai-ml/data/data-cleaning
+crossLinks:
+  - id: devops/monitoring/metrics
+    note: System metrics like latency or CPU usage often serve as input features for failure-prediction models.
+---
+
+## What it is
+
+In supervised [machine learning](/ai-ml/foundations/what-is-ml), every example splits into two parts:
+
+- **Features:** The input clues the model gets to look at (often written as `X`).
+- **Label:** The single target answer you want the model to predict (often written as `y`).
+
+Think of a doctor diagnosing a patient: fever, cough, and blood pressure are the **features**; the final diagnosis is the **label**.
+
+## Why it exists
+
+A model cannot guess out of thin air—it needs structured clues. Naming features and labels clearly helps teams decide what information the model will actually have available at prediction time.
+
+For example, you must never accidentally include the answer (or a clue from the future) inside the features, or the model will cheat during training and fail in real life.
+
+## Big picture
+
+Turning real-world information into clean features and labels is the bridge between [Foundations](/ai-ml/foundations/what-is-ml) and [Data preparation](/ai-ml/data/data-collection).
+
+```mermaid
+flowchart LR
+  A[Features: size, bedrooms, city] --> B[Trained Model]
+  B --> C[Predicted Label: price]
+```
+
+## Example
+
+Suppose you want to predict apartment rent. In a table of past listings, the columns look like this:
+
+```text
+| sq_feet (feature) | bedrooms (feature) | transit_mins (feature) | monthly_rent (label) |
+|-------------------|--------------------|------------------------|----------------------|
+| 650               | 1                  | 5                      | $1,800               |
+| 1,100             | 2                  | 12                     | $2,650               |
+```
+
+During training, the model sees all four columns. In production, you give it only the three features and it predicts `monthly_rent`.
+
+## Quick check
+
+<details>
+<summary>In `y = model.predict(X)`, which letter stands for features and which stands for the label?</summary>
+
+`X` stands for the input **features** (the clues), and `y` stands for the predicted **label** (the answer).
+
+</details>
+
+<details>
+<summary>Why shouldn't you use a feature that is only known *after* the event happens?</summary>
+
+Because when real users ask for a prediction beforehand, that future clue won't exist yet—so the model will fail when deployed.
+
+</details>

@@ -1,0 +1,74 @@
+---
+title: Continuous Delivery & Deployment (CD)
+niche: devops
+domain: automation
+order: 2
+level: intermediate
+summary: Automatically package and release tested software to staging or production without manual steps.
+prerequisites:
+  - devops/automation/ci
+  - devops/containers/docker
+related:
+  - devops/automation/infrastructure-as-code
+  - devops/monitoring/alerting
+crossLinks:
+  - id: ai-ml/mlops/ml-pipelines
+    note: Automated ML pipelines mirror CD by promoting validated models into production endpoints.
+  - id: ai-ml/mlops/model-serving
+    note: CD pipelines ship updated model-serving containers safely to live users.
+---
+
+## What it is
+
+**CD** stands for **Continuous Delivery** (or **Continuous Deployment**). After [Continuous Integration (CI)](/devops/automation/ci) confirms that tests pass, CD automatically packages the app and sends it to a test server or straight to real users.
+
+- **Continuous Delivery**: ready to release at any time with one human click to approve.
+- **Continuous Deployment**: every passing change goes live automatically with no manual approval step.
+
+## Why it exists
+
+Manual deployments are slow and stressful. An engineer might forget to run a database migration, copy the wrong file, or type a command into the wrong server at 2:00 AM.
+
+CD turns releases into a boring, repeatable recipe. Because every release happens the exact same automated way—and in small batches—shipping updates becomes safe and routine.
+
+## Big picture
+
+CI and CD work together as one continuous pipeline from a developer's laptop to live traffic, watched closely by [monitoring](/devops/monitoring/metrics) tools afterward.
+
+```mermaid
+flowchart LR
+  A[CI passes tests] --> B[Build Docker image]
+  B --> C[Deploy to Staging]
+  C --> D{Release check}
+  D -->|Approved / Auto| E[Deploy to Production]
+  E --> F[Watch Metrics & Alerts]
+```
+
+## Example
+
+Suppose a team builds a web app packaged with [Docker](/devops/containers/docker). When code is merged into `main`, their CD step builds a container image, pushes it to a cloud registry, and updates the live service:
+
+```bash
+# Example steps automated by a CD runner:
+docker build -t registry.example.com/shop-app:1.4.2 .
+docker push registry.example.com/shop-app:1.4.2
+kubectl set image deployment/shop-app web=registry.example.com/shop-app:1.4.2
+```
+
+Instead of an engineer logging into servers by hand, the pipeline rolls out the new version gradually and can roll back if error rates spike.
+
+## Quick check
+
+<details>
+<summary>What is the difference between Continuous Delivery and Continuous Deployment?</summary>
+
+**Continuous Delivery** prepares every passing change for release, waiting for a human to click "Deploy." **Continuous Deployment** skips that manual click and automatically releases every change that passes all automated checks.
+
+</details>
+
+<details>
+<summary>Why is shipping small changes via CD safer than shipping one huge update every few months?</summary>
+
+When a small change causes a bug, you know immediately which recent edit caused it and can roll it back quickly. Huge releases bundle hundreds of changes together, making bugs much harder to diagnose.
+
+</details>

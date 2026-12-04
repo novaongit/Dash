@@ -1,0 +1,71 @@
+---
+title: Train / Test Split
+niche: ai-ml
+domain: data
+order: 3
+level: beginner
+summary: Holding back part of your dataset to grade a model fairly on examples it never saw during training.
+prerequisites:
+  - ai-ml/data/data-cleaning
+related:
+  - ai-ml/models/overfitting
+crossLinks:
+  - id: devops/automation/ci
+    note: Evaluating a model on a held-out test split plays the same verification role as running automated tests in CI.
+---
+
+## What it is
+
+A **train / test split** divides your clean dataset into two separate piles before training starts:
+
+- **Training set (~80%):** The study material the model learns from.
+- **Test set (~20%):** A locked-away final exam the model only sees *after* training is finished.
+
+## Why it exists
+
+If you grade a model on the exact same examples it studied, it can cheat by memorizing them—just like a student who memorizes exact homework answers without understanding the math.
+
+Testing on unseen data tells you whether the model truly learned the pattern or simply memorized noise ([Overfitting](/ai-ml/models/overfitting)).
+
+## Big picture
+
+Train / test split is the final gate of the **Data** stage before you train [Linear Regression](/ai-ml/models/linear-regression), [Classification](/ai-ml/models/classification), or [Neural Networks](/ai-ml/models/neural-networks-basics).
+
+```mermaid
+flowchart LR
+  A[Clean Dataset 100%] --> B[Training Set 80%]
+  A --> C[Test Set 20% - Locked]
+  B --> D[Train Model]
+  D --> E[Evaluate on Test Set]
+  C --> E
+```
+
+## Example
+
+In Python with `scikit-learn`, splitting data takes one line:
+
+```python
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+```
+
+Notice `random_state=42` ensures the split is repeatable every time you re-run your experiment.
+
+## Quick check
+
+<details>
+<summary>Why must you keep the test set strictly untouched until training is done?</summary>
+
+If you tune your model repeatedly using clues from the test set, the test score stops measuring how well the model handles brand-new real-world data.
+
+</details>
+
+<details>
+<summary>What does a big drop between training score and test score usually signal?</summary>
+
+It usually signals [Overfitting](/ai-ml/models/overfitting): the model memorized the training data instead of learning a general rule.
+
+</details>

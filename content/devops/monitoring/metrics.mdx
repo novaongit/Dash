@@ -1,0 +1,66 @@
+---
+title: Metrics
+niche: devops
+domain: monitoring
+order: 2
+level: beginner
+summary: Numeric measurements over time—like response speed, error rates, and memory usage—for spotting trends.
+prerequisites:
+  - devops/monitoring/logging
+related:
+  - devops/monitoring/alerting
+crossLinks:
+  - id: ai-ml/mlops/model-monitoring-and-drift
+    note: Just as DevOps metrics track system latency and errors, ML monitoring tracks prediction accuracy and drift.
+---
+
+## What it is
+
+**Metrics** are numbers measured at regular intervals—such as how many users visited per minute, how fast pages loaded, or how much memory a server is using.
+
+Think of a car's dashboard: you do not read a diary of every spark-plug firing (that's [Logging](/devops/monitoring/logging)); you glance at speed, fuel level, and engine temperature.
+
+## Why it exists
+
+Logs are great for investigating one specific crash, but terrible for answering big-picture questions like *"Is our site getting slower over the past week?"*
+
+Metrics stay tiny to store and fast to graph on dashboards, making trends and sudden spikes obvious in seconds.
+
+## Big picture
+
+Metrics turn raw system behavior into graphs that feed [Alerting](/devops/monitoring/alerting) rules—and in AI/ML, the same concept extends to [Model Monitoring and Drift](/ai-ml/mlops/model-monitoring-and-drift).
+
+```mermaid
+flowchart LR
+  A[App & Server] --> B[Record numbers every 15s]
+  B --> C[Time-Series Database]
+  C --> D[Dashboards & Trend Graphs]
+  C --> E[Threshold Alerts]
+```
+
+## Example
+
+Four classic "golden signals" many DevOps teams track as metrics:
+
+- **Traffic:** `420 requests/sec`
+- **Latency:** `95% of requests finish under 120ms`
+- **Errors:** `0.2% HTTP 500 error rate`
+- **Saturation:** `68% CPU memory used`
+
+When latency jumps from `120ms` to `1,800ms` right after a release, the team spots the problem on the graph immediately.
+
+## Quick check
+
+<details>
+<summary>Why are metrics cheaper and faster to graph than searching raw logs?</summary>
+
+Metrics store compact numbers with timestamps (like `error_count: 14`), whereas logs store full sentences for every single event.
+
+</details>
+
+<details>
+<summary>What should you check first when a dashboard metric shows a sudden spike in errors?</summary>
+
+Check the metric graph to see *when* it started (e.g., right after a deployment), then look at [logs](/devops/monitoring/logging) from that exact timestamp to see the detailed error message.
+
+</details>

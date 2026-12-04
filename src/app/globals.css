@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#fafafa] text-zinc-900 antialiased selection:bg-sky-100 selection:text-sky-900 dark:bg-[#09090b] dark:text-zinc-100 dark:selection:bg-sky-900/50 dark:selection:text-sky-100;
+  }
+}
+
+/* Calm, editorial MDX prose styling */
+.concept-prose {
+  @apply prose prose-zinc max-w-none dark:prose-invert;
+  @apply prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:tracking-tight;
+  @apply prose-h2:mt-11 prose-h2:mb-3.5 prose-h2:text-[1.25rem] prose-h2:text-zinc-900 dark:prose-h2:text-zinc-100;
+  @apply prose-p:text-[15.5px] prose-p:leading-[1.75] prose-p:text-zinc-600 dark:prose-p:text-zinc-300;
+  @apply prose-li:text-[15.5px] prose-li:leading-[1.7] prose-li:text-zinc-600 dark:prose-li:text-zinc-300;
+  @apply prose-strong:font-semibold prose-strong:text-zinc-900 dark:prose-strong:text-zinc-100;
+  @apply prose-a:font-medium prose-a:text-sky-600 prose-a:decoration-sky-300 prose-a:underline-offset-4 hover:prose-a:text-sky-700 hover:prose-a:decoration-sky-500 dark:prose-a:text-sky-400 dark:prose-a:decoration-sky-700 dark:hover:prose-a:text-sky-300;
+  @apply prose-code:rounded-md prose-code:bg-zinc-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:text-[0.85em] prose-code:font-medium prose-code:text-zinc-800 prose-code:before:content-none prose-code:after:content-none dark:prose-code:bg-zinc-800/80 dark:prose-code:text-zinc-200;
+  @apply prose-pre:rounded-2xl prose-pre:border prose-pre:border-zinc-200/80 prose-pre:bg-zinc-950 prose-pre:text-zinc-100 dark:prose-pre:border-zinc-800 dark:prose-pre:bg-zinc-900/90;
+}
+
+/* Fresh collapsible quick-check cards */
+.concept-prose details {
+  @apply my-3 rounded-2xl border border-zinc-200/80 bg-white px-5 py-3.5 transition-colors hover:border-zinc-300 dark:border-zinc-800/80 dark:bg-zinc-900/50 dark:hover:border-zinc-700;
+}
+
+.concept-prose details[open] {
+  @apply border-zinc-300 bg-white dark:border-zinc-700 dark:bg-zinc-900/80;
+}
+
+.concept-prose summary {
+  @apply flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-medium text-zinc-900 select-none dark:text-zinc-100;
+}
+
+.concept-prose summary::-webkit-details-marker {
+  display: none;
+}
+
+.concept-prose summary::after {
+  content: "Reveal";
+  @apply shrink-0 rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 text-xs font-medium text-zinc-600 transition-colors dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300;
+}
+
+.concept-prose details[open] summary::after {
+  content: "Hide";
+  @apply border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300;
+}
+
+.concept-prose details > :not(summary) {
+  @apply mt-3 border-t border-zinc-100 pt-3 text-sm leading-6 text-zinc-600 dark:border-zinc-800/80 dark:text-zinc-300;
+}

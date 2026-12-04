@@ -1,0 +1,68 @@
+---
+title: Virtual Machines
+niche: devops
+domain: cloud
+order: 3
+level: beginner
+summary: Software-simulated computers that let one physical server safely run multiple isolated operating systems.
+prerequisites:
+  - devops/cloud/cloud-basics
+related:
+  - devops/cloud/iaas-paas-saas
+  - devops/containers/containers
+crossLinks:
+  - id: ai-ml/data/data-collection
+    note: Cloud virtual machines often host background jobs that gather and store raw training datasets.
+---
+
+## What it is
+
+A **Virtual Machine (VM)** is a software-created computer running inside a real physical computer. Each VM thinks it has its own CPU, memory, hard drive, and operating system (like Linux or Windows).
+
+Think of a large apartment building: one physical building is divided into locked, independent apartments so different tenants never interfere with each other.
+
+## Why it exists
+
+A modern data center server is huge—often with 64+ CPU cores and hundreds of gigabytes of memory. Giving an entire physical machine to one small website wastes most of that power.
+
+Virtualization slices one big server into many smaller VMs. If one VM crashes or gets hacked, the other VMs on the same physical machine stay isolated and safe.
+
+## Big picture
+
+VMs are the bedrock of [cloud computing](/devops/cloud/cloud-basics) and led directly to lighter-weight [containers](/devops/containers/containers).
+
+```mermaid
+flowchart TD
+  A[Physical Server Hardware] --> B[Hypervisor Software]
+  B --> C[VM 1: Ubuntu Linux]
+  B --> D[VM 2: Windows Server]
+  B --> E[VM 3: Debian Linux]
+```
+
+## Example
+
+A developer on a Mac laptop can spin up an isolated Linux virtual machine in seconds to test how an app behaves on Ubuntu—without erasing macOS or buying a second laptop:
+
+```bash
+# Example: launch a local Ubuntu virtual machine using Multipass
+multipass launch --name test-box
+multipass shell test-box
+```
+
+Inside `test-box`, you have a completely separate Linux computer you can break and delete safely.
+
+## Quick check
+
+<details>
+<summary>What software allows one physical machine to run multiple Virtual Machines?</summary>
+
+A **hypervisor**—a thin software layer that divides the physical CPU, memory, and storage cleanly among isolated VMs.
+
+</details>
+
+<details>
+<summary>Why do cloud providers rely heavily on Virtual Machines?</summary>
+
+VMs let cloud providers safely share massive physical servers across thousands of different customers while keeping each customer's system isolated.
+
+</details>

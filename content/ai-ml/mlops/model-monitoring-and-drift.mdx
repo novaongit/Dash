@@ -1,0 +1,84 @@
+---
+title: Model Monitoring and Drift
+niche: ai-ml
+domain: mlops
+order: 2
+level: intermediate
+summary: Watch a live ML model's inputs and predictions so you catch accuracy drops as the real world changes.
+prerequisites:
+  - ai-ml/mlops/model-serving
+  - ai-ml/data/train-test-split
+related:
+  - ai-ml/mlops/ml-pipelines
+  - ai-ml/models/overfitting
+crossLinks:
+  - id: devops/monitoring/metrics
+    note: Standard DevOps metrics watch CPU and latency, while model monitoring tracks prediction quality and input drift.
+  - id: devops/monitoring/alerting
+    note: Drift thresholds trigger automated alerts just like error-rate spikes in DevOps alerting.
+  - id: devops/monitoring/logging
+    note: Logging incoming requests and model outputs provides the audit trail needed to investigate drift.
+---
+
+## What it is
+
+**Model monitoring** tracks how a deployed ML model performs once real users rely on it. **Drift** happens when the real-world data arriving at your model slowly shifts away from the data it was trained on, causing predictions to become less accurate.
+
+Even if your server never crashes and returns responses in 20 milliseconds, a drifting model can silently give bad answers.
+
+## Why it exists
+
+Normal software code only breaks when someone changes the code or a server runs out of memory. Machine learning models break even when the code stays untouched—because **people and markets change**.
+
+For example, a fraud detection model trained before holiday shopping season might suddenly flag normal gift purchases as fraud. Or a housing price model trained in 2019 becomes outdated after interest rates shift. Monitoring catches this quiet decay before it hurts users or revenue.
+
+## Big picture
+
+In MLOps, monitoring closes the loop after [model serving](/ai-ml/mlops/model-serving). When drift crosses a threshold, it triggers an [alert](/devops/monitoring/alerting) or kicks off an automated [ML pipeline](/ai-ml/mlops/ml-pipelines) to retrain on fresh data.
+
+```mermaid
+flowchart LR
+  A[Live requests] --> B[Model Serving API]
+  B --> C[Log inputs & predictions]
+  C --> D{Compare to training baseline}
+  D -->|No drift| E[Keep serving]
+  D -->|Drift detected| F[Alert & retrain model]
+```
+
+## Example
+
+Suppose your weather-clothing store uses a model to predict daily jacket demand based on temperature and web traffic. Over the summer, you log incoming prediction inputs and compare their average temperature against the winter training baseline:
+
+```python
+baseline_mean_temp = 12.0  # Celsius in training data
+live_mean_temp = 27.5      # Celsius this week
+
+shift = abs(live_mean_temp - baseline_mean_temp)
+if shift > 10.0:
+    print("ALERT: Input data drift detected — review or retrain model.")
+```
+
+When a sharp shift appears—either in input values (**data drift**) or in how inputs relate to outcomes (**concept drift**)—the team inspects recent predictions and refreshes the model.
+
+## Quick check
+
+<details>
+<summary>Why isn't normal server uptime monitoring enough for an ML service?</summary>
+
+Uptime and latency checks only tell you the API is responding quickly. A model can return HTTP 200 OK in 15ms while giving completely inaccurate predictions because the input patterns shifted.
+
+</details>
+
+<details>
+<summary>What is the difference between data drift and concept drift?</summary>
+
+**Data drift** means the incoming inputs themselves changed (for example, users are suddenly older or buying during a new season). **Concept drift** means the relationship between inputs and the true answer changed (for example, the same email phrasing used to be normal but is now a new scam).
+
+</details>
+
+<details>
+<summary>What usually happens after drift is detected?</summary>
+
+An alert notifies the team (like in DevOps alerting), engineers inspect logged predictions, and the model is retrained or calibrated on newer labeled data through an ML pipeline.
+
+</details>

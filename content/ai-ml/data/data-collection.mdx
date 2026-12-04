@@ -1,0 +1,68 @@
+---
+title: Data Collection
+niche: ai-ml
+domain: data
+order: 1
+level: beginner
+summary: Gathering representative, trustworthy examples before training a machine learning model.
+prerequisites:
+  - ai-ml/foundations/features-and-labels
+related:
+  - ai-ml/data/data-cleaning
+  - ai-ml/data/train-test-split
+crossLinks:
+  - id: devops/fundamentals/git
+    note: Unlike small source files tracked in Git, large datasets require specialized versioning and lineage tools.
+  - id: devops/monitoring/logging
+    note: Production application logs are one of the most common sources for building real training datasets.
+---
+
+## What it is
+
+**Data collection** is the step of gathering real examples—images, text, numbers, or user events—that accurately represent the problem you want your model to solve.
+
+A model is only as good as the examples it learns from: *"garbage in, garbage out."*
+
+## Why it exists
+
+If you train a voice assistant exclusively on quiet studio recordings of adults, it will struggle when a child speaks in a noisy kitchen.
+
+Collecting diverse, realistic examples—covering different users, edge cases, and seasons—prevents blind spots before training even begins.
+
+## Big picture
+
+Data collection starts the **Data** phase of AI/ML, feeding directly into [Data Cleaning](/ai-ml/data/data-cleaning) and [Train / Test Split](/ai-ml/data/train-test-split).
+
+```mermaid
+flowchart LR
+  A[App Logs, Sensors, Public Datasets] --> B[Data Collection]
+  B --> C[Data Cleaning]
+  C --> D[Train / Test Split]
+```
+
+## Example
+
+Suppose you are building a plant-disease detector for farmers using phone photos. Collecting only clean, top-down photos under bright lab lights is not enough—you also collect cloudy outdoor photos, angled leaves, and different phone cameras:
+
+```text
+Checklist for healthy training data:
+- Does it match real-world lighting and backgrounds?
+- Are rare cases (e.g., early-stage leaf spots) represented?
+- Do we have permission and privacy clearance to use it?
+```
+
+## Quick check
+
+<details>
+<summary>Why is having 1,000 diverse, realistic examples often better than 100,000 near-identical ones?</summary>
+
+Models learn to generalize from variety. Repetitive data teaches a narrow slice of the world, while diverse examples prepare the model for real-world variety.
+
+</details>
+
+<details>
+<summary>Where do software teams often get training data for business ML models?</summary>
+
+From existing application databases, anonymized user interactions, and structured [application logs](/devops/monitoring/logging).
+
+</details>

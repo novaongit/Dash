@@ -1,0 +1,70 @@
+---
+title: Linear Regression
+niche: ai-ml
+domain: models
+order: 1
+level: beginner
+summary: Fitting a straight line through data points to predict a continuous number like price or temperature.
+prerequisites:
+  - ai-ml/data/train-test-split
+related:
+  - ai-ml/models/classification
+  - ai-ml/models/overfitting
+crossLinks:
+  - id: devops/monitoring/metrics
+    note: Regression trend lines help capacity planners forecast future server memory or disk usage from metrics.
+---
+
+## What it is
+
+**Linear regression** is one of the simplest supervised ML models. It finds the best straight line through a scatter of data points so you can predict a continuous number (like a house price, delivery time, or temperature).
+
+Think of drawing a straight trend line across a chart of hours studied versus exam scores.
+
+## Why it exists
+
+Many real-world questions ask *"How much?"* rather than *"Which category?"*—how many minutes will this ride take, or how much electricity will a building use tomorrow?
+
+Linear regression gives you a fast, easy-to-interpret baseline before trying heavier algorithms like [neural networks](/ai-ml/models/neural-networks-basics).
+
+## Big picture
+
+Linear regression is the classic starting model for numeric predictions after preparing your [train / test split](/ai-ml/data/train-test-split).
+
+```mermaid
+flowchart LR
+  A[Input Feature: Square Feet] --> B[Best-Fit Straight Line]
+  B --> C[Predicted Number: Price]
+```
+
+## Example
+
+Suppose you predict pizza price from diameter in inches (`X`) using `scikit-learn`:
+
+```python
+from sklearn.linear_model import LinearRegression
+
+sizes = [[8], [12], [16]]      # inches
+prices = [10, 14, 18]          # dollars
+
+model = LinearRegression().fit(sizes, prices)
+print(model.predict([[14]]))   # -> [16.]
+```
+
+The model learns the straight-line rule `price = 1 * size + 2` directly from examples.
+
+## Quick check
+
+<details>
+<summary>What kind of answer does linear regression output?</summary>
+
+A continuous **number** (such as `$245,000`, `22.5°C`, or `18 minutes`), rather than a category like `"yes"` or `"no"`.
+
+</details>
+
+<details>
+<summary>Why do ML teams often try linear regression first before complex models?</summary>
+
+It trains in milliseconds, is easy to understand and debug, and gives a clear baseline to see if a complex model is actually needed.
+
+</details>

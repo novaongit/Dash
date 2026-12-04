@@ -1,0 +1,70 @@
+---
+title: Supervised vs. Unsupervised Learning
+niche: ai-ml
+domain: foundations
+order: 2
+level: beginner
+summary: Learning from labeled examples with known answers versus finding hidden groups in unlabeled data.
+prerequisites:
+  - ai-ml/foundations/what-is-ml
+related:
+  - ai-ml/foundations/features-and-labels
+  - ai-ml/models/classification
+crossLinks:
+  - id: devops/monitoring/logging
+    note: Unsupervised clustering helps DevOps teams group unusual log spikes without labeling every error upfront.
+---
+
+## What it is
+
+Most machine learning falls into two main styles:
+
+- **Supervised learning:** You give the computer examples *with* the correct answers attached, like flashcards with answers on the back.
+- **Unsupervised learning:** You give the computer raw data *without* answers and ask it to discover hidden patterns or natural groups on its own.
+
+## Why it exists
+
+Sometimes you already know what you want to predict (like whether an email is spam, or what a house will sell for)—that is **supervised**.
+
+Other times you have millions of customer purchases or server [logs](/devops/monitoring/logging) with no labels at all, and you just want to spot natural clusters or weird outliers—that is **unsupervised**.
+
+## Big picture
+
+Choosing between supervised and unsupervised learning is the first fork in the road after [What is Machine Learning?](/ai-ml/foundations/what-is-ml).
+
+```mermaid
+flowchart TD
+  A[Your Dataset] --> B{Do examples have known answers?}
+  B -->|Yes| C[Supervised Learning: Predict labels]
+  B -->|No| D[Unsupervised Learning: Find groups or anomalies]
+```
+
+## Example
+
+Imagine running an online bookstore:
+
+- **Supervised:** Use past orders marked `"returned"` or `"kept"` to predict whether a new order might be returned.
+- **Unsupervised:** Group readers into clusters based on browsing habits (e.g., mystery fans vs. sci-fi fans) without labeling anyone beforehand:
+
+```python
+from sklearn.cluster import KMeans
+
+# Group unlabeled customers into 3 natural segments
+clusters = KMeans(n_clusters=3).fit_predict(customer_spending_data)
+```
+
+## Quick check
+
+<details>
+<summary>If you have 10,000 photos already tagged "cat" or "dog", which style of learning is that?</summary>
+
+**Supervised learning**, because every training example comes with a known answer ("cat" or "dog") to supervise the model.
+
+</details>
+
+<details>
+<summary>When is unsupervised learning useful?</summary>
+
+When labeling data is too slow or expensive, or when you want to explore raw data to find natural customer segments, topics, or unusual anomalies.
+
+</details>

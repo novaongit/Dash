@@ -1,0 +1,69 @@
+---
+title: Data Cleaning
+niche: ai-ml
+domain: data
+order: 2
+level: beginner
+summary: Fixing missing values, duplicates, and broken formatting so models learn from accurate examples.
+prerequisites:
+  - ai-ml/data/data-collection
+related:
+  - ai-ml/data/train-test-split
+  - ai-ml/models/overfitting
+crossLinks:
+  - id: devops/automation/ci
+    note: Automated data validation checks act like CI tests, catching broken schemas before training runs.
+---
+
+## What it is
+
+**Data cleaning** means inspecting your raw collected data and fixing errors—such as blank cells, duplicate rows, typos, mixed units (like feet vs. meters), and impossible values (like `age = -5`).
+
+Think of washing and chopping vegetables before cooking: even a great chef cannot save a soup made with spoiled ingredients.
+
+## Why it exists
+
+Real-world data is always messy. Users leave form fields blank, sensors glitch, and spreadsheets store `"N/A"` inside a number column.
+
+Most ML algorithms crash on missing values or silently learn wrong patterns if half the heights are in inches and half are in centimeters.
+
+## Big picture
+
+Data cleaning sits right between [Data Collection](/ai-ml/data/data-collection) and [Train / Test Split](/ai-ml/data/train-test-split), and often takes more time than building the model itself.
+
+```mermaid
+flowchart LR
+  A[Raw Messy Data] --> B[Remove duplicates]
+  B --> C[Fix missing & invalid values]
+  C --> D[Standardize units & formats]
+  D --> E[Clean Dataset]
+```
+
+## Example
+
+Here is a quick Python (`pandas`) snippet removing duplicate rows and filling missing prices with the typical median value:
+
+```python
+import pandas as pd
+
+df = pd.read_csv("houses_raw.csv")
+df = df.drop_duplicates()
+df["price"] = df["price"].fillna(df["price"].median())
+df = df[df["sq_feet"] > 0]  # Remove impossible negative sizes
+```
+
+## Quick check
+
+<details>
+<summary>What happens if half your dataset stores weight in pounds and half in kilograms?</summary>
+
+The model treats both as the same number scale, making predictions wildly inaccurate unless you convert everything to one consistent unit first.
+
+</details>
+
+<details>
+<summary>Why check for duplicate rows before splitting data into train and test sets?</summary>
+
+If identical rows land in both the training set and the test set, the model gets tested on examples it already memorized, giving you a falsely high score.
+
+</details>

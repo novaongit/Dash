@@ -1,0 +1,67 @@
+---
+title: Logging
+niche: devops
+domain: monitoring
+order: 1
+level: beginner
+summary: Recording timestamped text messages from your app so you can trace what happened when things fail.
+prerequisites: []
+related:
+  - devops/monitoring/metrics
+  - devops/monitoring/alerting
+crossLinks:
+  - id: ai-ml/mlops/model-monitoring-and-drift
+    note: Logging incoming model inputs and predictions is essential for diagnosing accuracy drift later.
+---
+
+## What it is
+
+**Logging** is the practice of having your software write down short, timestamped notes about important events—like requests arriving, payments succeeding, or errors happening.
+
+Think of logs like an airplane's flight recorder: when something unexpected occurs, logs tell you the exact sequence of events leading up to it.
+
+## Why it exists
+
+When an app runs on a cloud server instead of your laptop, you cannot stare at a debugger while thousands of people use it. If a user reports *"Checkout failed at 2:14 PM"*, logs let you search what happened at 2:14 PM and pinpoint the bug.
+
+## Big picture
+
+Logging is the first pillar of observability—working hand-in-hand with [Metrics](/devops/monitoring/metrics) (numbers over time) and [Alerting](/devops/monitoring/alerting) (waking someone up when needed).
+
+```mermaid
+flowchart LR
+  A[App handles request] --> B[Writes timestamped log]
+  B --> C[Central Log Collector]
+  C --> D[Search & debug errors]
+```
+
+## Example
+
+Modern apps prefer **structured logs** (JSON) so computers and humans can filter them easily by user ID, status, or error type:
+
+```json
+{
+  "timestamp": "2026-12-03T14:14:02Z",
+  "level": "error",
+  "route": "/api/checkout",
+  "message": "Payment gateway timed out after 5000ms"
+}
+```
+
+With one search for `level:error`, an engineer sees the exact cause immediately.
+
+## Quick check
+
+<details>
+<summary>What is the main difference between logs and metrics?</summary>
+
+**Logs** are detailed text records of individual events (what happened and why). **Metrics** are numeric summaries over time (how many errors happened per minute).
+
+</details>
+
+<details>
+<summary>Why do teams send logs from all servers into one central log viewer?</summary>
+
+When an app runs across multiple containers or servers, searching one central place saves you from guessing which machine handled the broken request.
+
+</details>

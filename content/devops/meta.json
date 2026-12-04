@@ -1,0 +1,41 @@
+{
+  "title": "DevOps",
+  "description": "Learn how software goes from code on a laptop to reliable, automated services running in the cloud.",
+  "domains": [
+    {
+      "slug": "fundamentals",
+      "title": "Fundamentals",
+      "description": "How teams plan, collaborate on, and safely track changes to software.",
+      "order": 1,
+      "icon": "compass"
+    },
+    {
+      "slug": "cloud",
+      "title": "Cloud",
+      "description": "Renting computers, platforms, and ready-made tools over the internet.",
+      "order": 2,
+      "icon": "cloud"
+    },
+    {
+      "slug": "containers",
+      "title": "Containers",
+      "description": "Packaging software so it runs the exact same way on any machine.",
+      "order": 3,
+      "icon": "box"
+    },
+    {
+      "slug": "automation",
+      "title": "Automation",
+      "description": "Testing, shipping, and setting up infrastructure automatically instead of by hand.",
+      "order": 4,
+      "icon": "workflow"
+    },
+    {
+      "slug": "monitoring",
+      "title": "Monitoring",
+      "description": "Watching logs, numbers, and alerts so you know when something breaks.",
+      "order": 5,
+      "icon": "activity"
+    }
+  ]
+}

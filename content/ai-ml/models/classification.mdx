@@ -1,0 +1,69 @@
+---
+title: Classification
+niche: ai-ml
+domain: models
+order: 2
+level: beginner
+summary: Teaching a model to sort each input into a distinct category, such as spam vs. not spam.
+prerequisites:
+  - ai-ml/foundations/supervised-vs-unsupervised-learning
+related:
+  - ai-ml/models/linear-regression
+  - ai-ml/models/overfitting
+crossLinks:
+  - id: devops/monitoring/alerting
+    note: Incident triage tools classify incoming errors by severity before triggering an alert.
+---
+
+## What it is
+
+**Classification** is a type of [supervised learning](/ai-ml/foundations/supervised-vs-unsupervised-learning) where a model assigns each input to one of a fixed set of categories (called **classes**).
+
+Think of sorting incoming mail into two trays—*Important* and *Junk*—or sorting fruit photos into *Apple*, *Banana*, or *Orange*.
+
+## Why it exists
+
+While [Linear Regression](/ai-ml/models/linear-regression) predicts numbers, many practical decisions are choices between buckets: Is this credit card transaction fraudulent or legitimate? Is this X-ray normal or abnormal?
+
+Classification models output a probability for each bucket and pick the most likely category.
+
+## Big picture
+
+Classification and regression are the two workhorses of everyday machine learning before diving into [Neural Networks](/ai-ml/models/neural-networks-basics).
+
+```mermaid
+flowchart LR
+  A[Input: Email text & sender] --> B[Classifier Model]
+  B --> C[92% Spam / 8% Inbox]
+  C --> D[Chosen Category: Spam]
+```
+
+## Example
+
+Imagine predicting whether a customer support ticket is `"billing"`, `"bug"`, or `"feature_request"`:
+
+```python
+from sklearn.linear_model import LogisticRegression
+
+# Model predicts the most likely category for a new ticket
+category = clf.predict(new_ticket_features)
+print(category)  # -> ['billing']
+```
+
+Behind the scenes, the model calculates confidence scores for all three labels and picks the highest one.
+
+## Quick check
+
+<details>
+<summary>What is the difference between binary classification and multi-class classification?</summary>
+
+**Binary classification** chooses between two categories (e.g., spam vs. not spam). **Multi-class classification** chooses among three or more categories (e.g., billing, bug, or feature request).
+
+</details>
+
+<details>
+<summary>Would predicting tomorrow's high temperature in degrees be classification or regression?</summary>
+
+**Regression**, because temperature is a continuous number rather than a fixed bucket of labels.
+
+</details>

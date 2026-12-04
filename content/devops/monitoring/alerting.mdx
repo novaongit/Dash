@@ -1,0 +1,69 @@
+---
+title: Alerting
+niche: devops
+domain: monitoring
+order: 3
+level: intermediate
+summary: Automatically notifying engineers when a metric crosses a healthy threshold or a service goes down.
+prerequisites:
+  - devops/monitoring/metrics
+related:
+  - devops/monitoring/logging
+  - devops/automation/cd
+crossLinks:
+  - id: ai-ml/mlops/model-monitoring-and-drift
+    note: Model drift alerts notify ML teams to retrain models just like uptime alerts page DevOps teams.
+---
+
+## What it is
+
+**Alerting** is an automated tripwire system that watches your [metrics](/devops/monitoring/metrics) and [logs](/devops/monitoring/logging), and sends a message (to Slack, email, or an on-call phone) the moment something important breaks.
+
+Think of a smoke detector: nobody stares at a stove 24 hours a day, so you install a sensor that rings only when smoke passes a dangerous level.
+
+## Why it exists
+
+Dashboards are useless if nobody happens to be looking at the screen at 3:00 AM when your database runs out of disk space or payments start failing.
+
+Good alerting catches outages in seconds and tells the right person *before* customers flood support.
+
+## Big picture
+
+Alerting completes the DevOps feedback loop after [CD releases](/devops/automation/cd), turning silent monitoring data into immediate human or automated action.
+
+```mermaid
+flowchart LR
+  A[Live Metrics] --> B{Crosses healthy limit?}
+  B -->|No| C[Keep watching silently]
+  B -->|Yes for 3+ mins| D[Send Alert to Team]
+  D --> E[Investigate Logs & Fix]
+```
+
+## Example
+
+A clean alerting rule avoids false alarms by waiting briefly before waking someone up:
+
+```yaml
+alert: HighCheckoutErrorRate
+expr: checkout_error_rate > 0.05
+for: 3m
+summary: "More than 5% of checkout requests are failing for 3 minutes."
+```
+
+If one tiny network hiccup lasts 5 seconds, nobody gets woken up. If real errors persist for 3 minutes, an alert fires with a direct link to the dashboard.
+
+## Quick check
+
+<details>
+<summary>Why is "alert fatigue" a problem, and how do teams prevent it?</summary>
+
+If alerts fire too often for trivial hiccups, engineers start ignoring them. Teams prevent alert fatigue by alerting only on user-impacting issues that require real action.
+
+</details>
+
+<details>
+<summary>Why do alerting rules often wait a few minutes (like `for: 3m`) before firing?</summary>
+
+Waiting briefly filters out tiny, self-recovering blips while still catching real outages quickly.
+
+</details>

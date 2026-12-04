@@ -1,0 +1,66 @@
+---
+title: DevOps Culture
+niche: devops
+domain: fundamentals
+order: 2
+level: beginner
+summary: Shared ownership between developers who write code and operations teams who keep it running.
+prerequisites:
+  - devops/fundamentals/sdlc
+related:
+  - devops/fundamentals/git
+  - devops/automation/ci
+crossLinks:
+  - id: ai-ml/mlops/ml-pipelines
+    note: MLOps brings the same shared ownership mindset to data scientists and platform engineers.
+---
+
+## What it is
+
+**DevOps** is a blend of **Dev**elopment (writing software) and **Op**eration**s** (running and maintaining servers). Rather than being a single tool, DevOps culture means both sides share responsibility for getting working software safely to users.
+
+Think of a restaurant where chefs and servers talk constantly instead of throwing plates over a wall and blaming each other when orders go wrong.
+
+## Why it exists
+
+Years ago, developers wrote code and tossed it "over the wall" to operations engineers to run. Developers wanted fast changes; operations wanted stability, so they resisted changes.
+
+That split caused slow releases, finger-pointing during outages, and manual errors. DevOps brings both groups together around shared tools, automation, and trust.
+
+## Big picture
+
+DevOps culture is the foundation behind every technical practice in this niche—from [Git](/devops/fundamentals/git) collaboration to [Continuous Integration](/devops/automation/ci) and [Monitoring](/devops/monitoring/metrics).
+
+```mermaid
+flowchart LR
+  A[Developers write & test] --> B[Shared Automation & Git]
+  C[Operations design reliability] --> B
+  B --> D[Fast, safe releases for users]
+```
+
+## Example
+
+Instead of waiting for a separate team to manually copy files onto a server once a month, a team practicing DevOps culture sets up an automated check:
+
+```text
+1. Developer opens a code change in Git.
+2. Automated tests verify it builds cleanly.
+3. Both dev and ops see the same monitoring dashboard after release.
+4. If an alert fires, they fix the system—not blame a person.
+```
+
+## Quick check
+
+<details>
+<summary>Is DevOps a job title, a tool, or a way of working?</summary>
+
+At its core, DevOps is a way of working (culture and shared practices) supported by automation tools. Some companies also hire "DevOps Engineers" to help build that shared automation.
+
+</details>
+
+<details>
+<summary>Why did the old split between Dev and Ops slow teams down?</summary>
+
+Developers were rewarded for shipping new features fast, while Ops was penalized when changes broke servers—creating friction instead of teamwork.
+
+</details>

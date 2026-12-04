@@ -1,0 +1,76 @@
+---
+title: Kubernetes Basics
+niche: devops
+domain: containers
+order: 3
+level: intermediate
+summary: Automatically schedule, scale, and heal groups of containers running across multiple servers.
+prerequisites:
+  - devops/containers/docker
+related:
+  - devops/containers/containers
+  - devops/automation/cd
+crossLinks:
+  - id: ai-ml/mlops/model-serving
+    note: High-traffic AI products use Kubernetes to scale model-serving replicas up and down with demand.
+---
+
+## What it is
+
+**Kubernetes** (often shortened to **K8s**) is a traffic controller and manager for [Docker](/devops/containers/docker) containers running across a fleet of servers.
+
+Instead of logging into ten different computers to start or restart containers by hand, you tell Kubernetes what you want ("keep 3 copies of my web app running"), and it makes sure that stays true.
+
+## Why it exists
+
+Running one container on one server is easy. Running 50 containers across 10 cloud servers is messy: a server might crash at midnight, traffic might double during a sale, or you might need to roll out an update with zero downtime.
+
+Kubernetes handles placement, automatic restarts ("self-healing"), load balancing, and gradual rollouts automatically.
+
+## Big picture
+
+Once [Docker](/devops/containers/docker) packages your app, Kubernetes runs it reliably in production—and pairs cleanly with [Continuous Deployment](/devops/automation/cd).
+
+```mermaid
+flowchart LR
+  A[Desired State: 3 replicas] --> B[Kubernetes Control Plane]
+  B --> C[Server 1: Pod 1]
+  B --> D[Server 2: Pod 2]
+  B --> E[Server 3: Pod 3]
+```
+
+## Example
+
+You describe what you want in a short YAML file (`deployment.yaml`)—for instance, keeping 3 copies of `my-api:v1` alive:
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-api
+spec:
+  replicas: 3
+  template:
+    spec:
+      containers:
+        - name: api
+          image: my-api:v1
+```
+
+If Server 2 crashes, Kubernetes notices only 2 copies remain and automatically starts a replacement copy on a healthy server.
+
+## Quick check
+
+<details>
+<summary>What problem does Kubernetes solve that Docker alone doesn't?</summary>
+
+Docker builds and runs individual containers on a machine. Kubernetes coordinates *many* containers across multiple servers—handling scaling, load balancing, and restarting crashed containers automatically.
+
+</details>
+
+<details>
+<summary>What does "self-healing" mean in Kubernetes?</summary>
+
+If a container crashes or a server goes offline, Kubernetes detects that fewer copies are running than you requested and starts healthy replacements automatically.
+
+</details>
