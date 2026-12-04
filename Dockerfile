@@ -6,7 +6,7 @@ WORKDIR /app
 # 1. Install dependencies
 FROM base AS deps
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm install --no-audit --no-fund
 
 # 2. Build Next.js standalone output (also validates /content with Zod)
 FROM base AS builder
