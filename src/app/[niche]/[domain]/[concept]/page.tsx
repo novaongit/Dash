@@ -10,6 +10,7 @@ import {
   getConceptUnlocks,
   getDomainBySlug,
   getNicheBySlug,
+  getSimilarConcepts,
 } from "@/lib/content";
 import { mdxComponents } from "@/components/mdx/MdxComponents";
 import { NicheBadge } from "@/components/NicheBadge";
@@ -120,6 +121,24 @@ export default async function ConceptPage({
     })
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
+  const explicitIds = new Set([
+    concept.id,
+    ...concept.prerequisites,
+    ...concept.related,
+    ...concept.crossLinks.map((c) => c.id),
+  ]);
+
+  const similar = getSimilarConcepts(concept.id, 4)
+    .filter((item) => !explicitIds.has(item.concept.id))
+    .slice(0, 3)
+    .map((item) => ({
+      id: item.concept.id,
+      title: item.concept.title,
+      href: item.concept.href,
+      domainTitle: item.concept.domainTitle,
+      matchPercent: Math.round(item.similarity * 100),
+    }));
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
       <div className="lg:grid lg:grid-cols-[248px_minmax(0,1fr)] lg:gap-12">
@@ -219,8 +238,8 @@ export default async function ConceptPage({
           {/* Across niches */}
           <CrossLinksPanel crossLinks={crossLinks} />
 
-          {/* Related concepts */}
-          <RelatedConceptsPanel related={related} />
+          {/* Related concepts & ML content similarity */}
+          <RelatedConceptsPanel related={related} similar={similar} />
 
           {/* Previous / Next within domain */}
           <ConceptNav

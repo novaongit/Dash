@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Compass, GitCompareArrows } from "lucide-react";
-import { getAllConcepts, getNiches } from "@/lib/content";
+import { getAllConcepts, getNiches, getSemanticCorpus } from "@/lib/content";
 import { COMING_SOON_NICHES } from "@/lib/niches";
 import { SearchBar } from "@/components/SearchBar";
 import { ContinueButton } from "@/components/ContinueButton";
 import { NicheProgressCard } from "@/components/NicheProgressCard";
 import { DomainIcon } from "@/components/DomainIcon";
+import { SmartNextPanel } from "@/components/SmartNextPanel";
 
 export const metadata: Metadata = {
   title: "Dash — Beginner-Friendly Tech Learning",
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   const niches = getNiches();
   const allConcepts = getAllConcepts();
+  const semanticCorpus = getSemanticCorpus();
 
   const orderedCandidates = allConcepts.map((c) => ({
     id: c.id,
@@ -24,6 +26,18 @@ export default function HomePage() {
     href: c.href,
     niche: c.niche,
     domainTitle: c.domainTitle,
+  }));
+
+  const recommenderConcepts = allConcepts.map((c) => ({
+    id: c.id,
+    title: c.title,
+    summary: c.summary,
+    href: c.href,
+    niche: c.niche,
+    domainTitle: c.domainTitle,
+    level: c.level,
+    prerequisites: c.prerequisites,
+    crossLinks: c.crossLinks.map((cl) => ({ id: cl.id })),
   }));
 
   return (
@@ -56,6 +70,12 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Personalized ML Recommendations (shown once learner starts) */}
+      <SmartNextPanel
+        concepts={recommenderConcepts}
+        semanticCorpus={semanticCorpus}
+      />
 
       {/* Niches */}
       <section aria-labelledby="niches-heading" className="space-y-6">

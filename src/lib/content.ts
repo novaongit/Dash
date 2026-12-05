@@ -3,6 +3,11 @@ import path from "node:path";
 import matter from "gray-matter";
 import { ACTIVE_NICHE_THEMES, type ActiveNicheSlug } from "./niches";
 import {
+  buildSemanticCorpus,
+  cosineSimilarity,
+  type SemanticCorpus,
+} from "./ml/tfidf";
+import {
   conceptFrontmatterSchema,
   nicheMetaSchema,
   REQUIRED_CONCEPT_SECTIONS,
@@ -46,12 +51,19 @@ export interface SearchDocument {
   href: string;
 }
 
+export interface SimilarConceptSuggestion {
+  concept: ConceptRecord;
+  similarity: number;
+}
+
 export interface ContentStore {
   niches: NicheData[];
   nicheMap: Map<ActiveNicheSlug, NicheData>;
   domainMap: Map<string, DomainData>; // "niche/domain"
   conceptMap: Map<string, ConceptRecord>; // "niche/domain/slug"
   unlocksMap: Map<string, ConceptRecord[]>; // concept id -> concepts that list it as prerequisite
+  similarMap: Map<string, SimilarConceptSuggestion[]>; // TF-IDF cosine similarity matches
+  semanticCorpus: SemanticCorpus;
   concepts: ConceptRecord[];
   searchIndex: SearchDocument[];
 }
@@ -60,6 +72,7 @@ const CONTENT_DIR = path.join(process.cwd(), "content");
 const ACTIVE_NICHES: ActiveNicheSlug[] = ["devops", "ai-ml"];
 
 let productionCache: ContentStore | null = null;
+let devCache: { store: ContentStore; loadedAt: number } | null = null;
 
 function validateRequiredSections(body: string, fileLabel: string, errors: string[]) {
   const lines = body.split(/\r?\n/);
@@ -350,12 +363,41 @@ function loadAndValidateContent(): ContentStore {
     href: c.href,
   }));
 
+  const semanticCorpus = buildSemanticCorpus(
+    allConcepts.map((c) => ({
+      id: c.id,
+      title: c.title,
+      summary: c.summary,
+      domainTitle: c.domainTitle,
+      body: c.content,
+    }))
+  );
+
+  // Precompute top semantically similar concepts per concept via cosine similarity
+  const similarMap = new Map<string, SimilarConceptSuggestion[]>();
+  for (const concept of allConcepts) {
+    const vecA = semanticCorpus.vectors[concept.id] ?? {};
+    const candidates: SimilarConceptSuggestion[] = [];
+    for (const other of allConcepts) {
+      if (other.id === concept.id) continue;
+      const vecB = semanticCorpus.vectors[other.id] ?? {};
+      const sim = cosineSimilarity(vecA, vecB);
+      if (sim > 0.08) {
+        candidates.push({ concept: other, similarity: sim });
+      }
+    }
+    candidates.sort((a, b) => b.similarity - a.similarity);
+    similarMap.set(concept.id, candidates.slice(0, 4));
+  }
+
   return {
     niches,
     nicheMap,
     domainMap,
     conceptMap,
     unlocksMap,
+    similarMap,
+    semanticCorpus,
     concepts: allConcepts,
     searchIndex,
   };
@@ -368,7 +410,13 @@ export function getContentStore(): ContentStore {
     }
     return productionCache;
   }
-  return loadAndValidateContent();
+  const now = Date.now();
+  if (devCache && now - devCache.loadedAt < 2000) {
+    return devCache.store;
+  }
+  const store = loadAndValidateContent();
+  devCache = { store, loadedAt: now };
+  return store;
 }
 
 export function getNiches(): NicheData[] {
@@ -406,4 +454,15 @@ export function getConceptUnlocks(id: string): ConceptRecord[] {
 
 export function getSearchIndex(): SearchDocument[] {
   return getContentStore().searchIndex;
+}
+
+export function getSemanticCorpus(): SemanticCorpus {
+  return getContentStore().semanticCorpus;
+}
+
+export function getSimilarConcepts(
+  id: string,
+  limit = 3
+): SimilarConceptSuggestion[] {
+  return (getContentStore().similarMap.get(id) ?? []).slice(0, limit);
 }

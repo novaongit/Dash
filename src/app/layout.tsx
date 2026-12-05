@@ -5,7 +5,7 @@ import { ProgressProvider } from "@/components/ProgressProvider";
 import { SearchProvider } from "@/components/SearchProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { getSearchIndex } from "@/lib/content";
+import { getSearchIndex, getSemanticCorpus } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: {
@@ -36,6 +36,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const searchItems = getSearchIndex();
+  const semanticCorpus = getSemanticCorpus();
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -45,7 +46,7 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col font-sans">
         <ThemeProvider>
           <ProgressProvider>
-            <SearchProvider items={searchItems}>
+            <SearchProvider items={searchItems} semanticCorpus={semanticCorpus}>
               <Header />
               <main className="flex-1">{children}</main>
               <Footer />

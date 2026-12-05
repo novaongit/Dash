@@ -1,6 +1,8 @@
 import React from "react";
 import Link from "next/link";
 import { MermaidDiagram } from "./MermaidDiagram";
+import { LinearRegressionLab } from "./LinearRegressionLab";
+import { OverfittingLab } from "./OverfittingLab";
 
 function extractText(node: React.ReactNode): string {
   if (typeof node === "string") return node;
@@ -13,6 +15,8 @@ function extractText(node: React.ReactNode): string {
 }
 
 export const mdxComponents = {
+  LinearRegressionLab,
+  OverfittingLab,
   a: ({
     href = "",
     children,

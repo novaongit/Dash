@@ -10,8 +10,9 @@ import React, {
   useState,
 } from "react";
 import { useRouter } from "next/navigation";
-import { Search, X, ArrowRight } from "lucide-react";
+import { Search, X, ArrowRight, Sparkles } from "lucide-react";
 import { filterAndSearchConcepts, type SearchItem } from "@/lib/search";
+import type { SemanticCorpus } from "@/lib/ml/tfidf";
 import type { ActiveNicheSlug } from "@/lib/niches";
 import { NicheBadge } from "./NicheBadge";
 import { LevelBadge } from "./LevelBadge";
@@ -32,9 +33,11 @@ const SearchContext = createContext<SearchContextValue>({
 
 export function SearchProvider({
   items,
+  semanticCorpus,
   children,
 }: {
   items: SearchItem[];
+  semanticCorpus: SemanticCorpus;
   children: React.ReactNode;
 }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -75,8 +78,12 @@ export function SearchProvider({
   }, [isOpen]);
 
   const results = useMemo(
-    () => filterAndSearchConcepts(items, query, nicheFilter).slice(0, 8),
-    [items, query, nicheFilter]
+    () =>
+      filterAndSearchConcepts(items, query, nicheFilter, semanticCorpus).slice(
+        0,
+        8
+      ),
+    [items, query, nicheFilter, semanticCorpus]
   );
 
   useEffect(() => {
@@ -102,7 +109,7 @@ export function SearchProvider({
     } else if (event.key === "Enter") {
       event.preventDefault();
       if (results[activeIndex]) {
-        navigateTo(results[activeIndex].href);
+        navigateTo(results[activeIndex].item.href);
       } else if (query.trim()) {
         const params = new URLSearchParams({ q: query.trim() });
         if (nicheFilter !== "all") params.set("niche", nicheFilter);
@@ -184,7 +191,7 @@ export function SearchProvider({
                 </div>
               ) : (
                 <ul className="space-y-1">
-                  {results.map((item, idx) => {
+                  {results.map(({ item, matchType }, idx) => {
                     const isActive = idx === activeIndex;
                     return (
                       <li key={item.id}>
@@ -205,6 +212,12 @@ export function SearchProvider({
                               </span>
                               <NicheBadge niche={item.niche} />
                               <LevelBadge level={item.level} />
+                              {matchType === "semantic" && query.trim() && (
+                                <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                                  <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
+                                  Semantic
+                                </span>
+                              )}
                             </div>
                             <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">
                               {item.domainTitle} · {item.summary}

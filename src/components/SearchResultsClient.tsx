@@ -3,14 +3,21 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { CheckCircle2, Search } from "lucide-react";
+import { CheckCircle2, Search, Sparkles } from "lucide-react";
 import { filterAndSearchConcepts, type SearchItem } from "@/lib/search";
+import type { SemanticCorpus } from "@/lib/ml/tfidf";
 import type { ActiveNicheSlug } from "@/lib/niches";
 import { NicheBadge } from "./NicheBadge";
 import { LevelBadge } from "./LevelBadge";
 import { useProgress } from "./ProgressProvider";
 
-export function SearchResultsClient({ items }: { items: SearchItem[] }) {
+export function SearchResultsClient({
+  items,
+  semanticCorpus,
+}: {
+  items: SearchItem[];
+  semanticCorpus: SemanticCorpus;
+}) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const { hydrated, isCompleted } = useProgress();
@@ -40,8 +47,8 @@ export function SearchResultsClient({ items }: { items: SearchItem[] }) {
   };
 
   const results = useMemo(
-    () => filterAndSearchConcepts(items, query, niche),
-    [items, query, niche]
+    () => filterAndSearchConcepts(items, query, niche, semanticCorpus),
+    [items, query, niche, semanticCorpus]
   );
 
   return (
@@ -115,7 +122,7 @@ export function SearchResultsClient({ items }: { items: SearchItem[] }) {
         </div>
       ) : (
         <ul className="divide-y divide-zinc-200/80 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white dark:divide-zinc-800/80 dark:border-zinc-800/80 dark:bg-zinc-900/50">
-          {results.map((item) => {
+          {results.map(({ item, matchType }) => {
             const done = hydrated && isCompleted(item.id);
             return (
               <li key={item.id}>
@@ -130,6 +137,12 @@ export function SearchResultsClient({ items }: { items: SearchItem[] }) {
                       </h2>
                       <NicheBadge niche={item.niche} />
                       <LevelBadge level={item.level} />
+                      {matchType === "semantic" && query.trim() && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                          <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
+                          Semantic match
+                        </span>
+                      )}
                     </div>
                     {done && (
                       <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
